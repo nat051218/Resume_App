@@ -9,51 +9,52 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        ScrollView {
-            
-            VStack {
-                Image(.myPhoto)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: 150, height: 150)
-                    .clipShape(Circle())
-                    .padding(.bottom, 30)
-                    .padding(.top, 35)
-                
-                HStack {
-                    Text("Natalee Chen")
-                        .font(.title)
-                        .fontWeight(.bold)
-                    Text("|")
-                    Text("Sophomore @ NTU")
-                        .foregroundColor(.secondary)
-                }
-                
-                Text("Gallery")
-                    .font(.title)
-                    .fontWeight(.semibold)
-                    .kerning(1.2)
-                    .padding(.top, 25)
-                
-                GalleryView(height: 250, background: .galleryBackground)
-                
-                AboutView()
-                
-                HStack(spacing: 8) {
-                    Image(systemName: "envelope")
-                    //Markdown 
-                    Text("[b13106012@g.ntu.edu.tw](https://mail.google.com/mail/?view=cm&fs=1&to=b13106012@g.ntu.edu.tw)")
-                        .tint(.gray)
-                }
-                .font(.subheadline)
-                .foregroundStyle(.gray)
-                .padding(.top, 160)
-            }
-            .padding(.horizontal)
-        }
-        .background {
+        ZStack {
             Color("background_color")
                 .ignoresSafeArea()
+            
+            
+            ScrollView {
+                VStack {
+                    Image(.myPhoto)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 150, height: 150)
+                        .clipShape(Circle())
+                        .padding(.bottom, 30)
+                        .padding(.top, 35)
+                    
+                    HStack {
+                        Text("Natalee Chen")
+                            .font(.title)
+                            .fontWeight(.bold)
+                        Text("|")
+                        Text("Sophomore @ NTU")
+                            .foregroundColor(.secondary)
+                    }
+                    
+                    Text("Gallery")
+                        .font(.title)
+                        .fontWeight(.semibold)
+                        .kerning(1.2)
+                        .padding(.top, 25)
+                    
+                    GalleryView(height: 250, background: .galleryBackground)
+                    
+                    AboutView()
+                    
+                    HStack(spacing: 8) {
+                        Image(systemName: "envelope")
+                        //Markdown
+                        Text("[b13106012@g.ntu.edu.tw](https://mail.google.com/mail/?view=cm&fs=1&to=b13106012@g.ntu.edu.tw)")
+                            .tint(.gray)
+                    }
+                    .font(.subheadline)
+                    .foregroundStyle(.gray)
+                    .padding(.top, 160)
+                }
+                .padding(.horizontal)
+            }
         }
     }
 }
